@@ -8,6 +8,7 @@ interface Props {
   cargo: Cargo;
   t: Translations;
   lang: Language;
+  onClick?: (cargo: Cargo) => void;
 }
 
 function formatDate(dateStr: string): string {
@@ -78,7 +79,7 @@ function getCargoName(cargo: Cargo, lang: Language): string {
   return (cargo.cargo_type[key] as string) || cargo.cargo_type.name_en || "—";
 }
 
-export default function CargoRow({ cargo, t, lang }: Props) {
+export default function CargoRow({ cargo, t, lang, onClick }: Props) {
   const loadPoint = cargo.route_points.find((p) => p.type === "LOAD");
   const unloadPoint = cargo.route_points.find((p) => p.type === "UNLOAD");
   const priceLabel = formatPrice(cargo.payment, t);
@@ -94,7 +95,10 @@ export default function CargoRow({ cargo, t, lang }: Props) {
   );
 
   return (
-    <tr className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+    <tr
+      className="border-b border-gray-100 hover:bg-green-50/40 transition-colors cursor-pointer"
+      onClick={() => onClick?.(cargo)}
+    >
       {/* FROM */}
       <td className="px-4 py-3">
         <div className="flex flex-col gap-0.5">

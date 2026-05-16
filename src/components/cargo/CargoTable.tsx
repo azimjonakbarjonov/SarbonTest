@@ -9,15 +9,23 @@ interface Props {
   cargos: Cargo[];
   t: Translations;
   lang: Language;
+  onCardClick?: (cargo: Cargo) => void;
 }
 
-export default function CargoTable({ cargos, t, lang }: Props) {
+export default function CargoTable({ cargos, t, lang, onCardClick }: Props) {
   return (
     <>
       {/* Mobile: card list */}
       <div className="flex flex-col gap-3 lg:hidden">
-        {cargos.map((cargo) => (
-          <CargoCard key={cargo.id} cargo={cargo} t={t} lang={lang} />
+        {cargos.map((cargo, i) => (
+          <CargoCard
+            key={cargo.id}
+            cargo={cargo}
+            t={t}
+            lang={lang}
+            index={i}
+            onClick={onCardClick}
+          />
         ))}
       </div>
 
@@ -38,7 +46,13 @@ export default function CargoTable({ cargos, t, lang }: Props) {
             </thead>
             <tbody>
               {cargos.map((cargo) => (
-                <CargoRow key={cargo.id} cargo={cargo} t={t} lang={lang} />
+                <CargoRow
+                  key={cargo.id}
+                  cargo={cargo}
+                  t={t}
+                  lang={lang}
+                  onClick={onCardClick}
+                />
               ))}
             </tbody>
           </table>

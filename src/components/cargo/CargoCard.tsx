@@ -4,12 +4,6 @@ import { Cargo, Language } from '@/types/cargo';
 import { Translations } from '@/i18n';
 import Flag from '@/components/ui/Flag';
 
-interface Props {
-  cargo: Cargo;
-  t: Translations;
-  lang: Language;
-}
-
 const LOAD_TYPE_LABELS: Record<string, string> = {
   SIDE: 'Yondan', REAR: 'Orqadan', TOP: 'Tepadan',
   CRANE: 'Kran', FORKLIFT: 'Forklift', OTHER: 'Boshqa',
@@ -57,7 +51,15 @@ function getTruckLabel(truckType: string | null, trailerType: string | null): st
   return parts.join(' / ') || '—';
 }
 
-export default function CargoCard({ cargo, t, lang }: Props) {
+interface Props {
+  cargo: Cargo;
+  t: Translations;
+  lang: Language;
+  index?: number;
+  onClick?: (cargo: Cargo) => void;
+}
+
+export default function CargoCard({ cargo, t, lang, index = 0, onClick }: Props) {
   const loadPoint = cargo.route_points.find((p) => p.type === 'LOAD');
   const unloadPoint = cargo.route_points.find((p) => p.type === 'UNLOAD');
   const priceLabel = formatPrice(cargo.payment, t);
@@ -68,7 +70,11 @@ export default function CargoCard({ cargo, t, lang }: Props) {
     .map((w) => w[0]?.toUpperCase() || '').join('');
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden active:scale-[0.99] transition-transform">
+    <div
+      className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden active:scale-[0.985] transition-all cursor-pointer animate-slide-up-card"
+      style={{ animationDelay: `${index * 50}ms` }}
+      onClick={() => onClick?.(cargo)}
+    >
       {/* TOP: Route + Price */}
       <div className="px-4 pt-4 pb-3">
         <div className="flex items-start justify-between gap-2">
@@ -212,10 +218,10 @@ export default function CargoCard({ cargo, t, lang }: Props) {
           </div>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
           <button
             className={`p-2 rounded-full transition-colors ${
-              cargo.is_liked ? 'text-red-500 bg-red-50' : 'text-gray-300 hover:text-red-400 hover:bg-red-50'
+              cargo.is_liked ? 'text-red-500 bg-red-50 animate-heart-pop' : 'text-gray-300 hover:text-red-400 hover:bg-red-50'
             }`}
           >
             <svg className="w-5 h-5" fill={cargo.is_liked ? 'currentColor' : 'none'} viewBox="0 0 24 24" stroke="currentColor">
