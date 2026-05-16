@@ -52,27 +52,6 @@ npm run dev
 
 `http://localhost:3000/dispatcher/cargo` da oching.
 
-## Environment Variables
-
-`.env.local` fayli:
-```
-NEXT_PUBLIC_API_BASE_URL=https://api.sarbon.me/v1
-NEXT_PUBLIC_CLIENT_TOKEN=...
-NEXT_PUBLIC_USER_TOKEN=...
-```
-
-## Vercel'ga deploy qilish
-
-```bash
-# Vercel CLI o'rnatish
-npm i -g vercel
-
-# Deploy
-vercel --prod
-```
-
-Yoki GitHub'ga push qilib, Vercel dashboard'dan import qiling.
-
 ## Sahifa imkoniyatlari
 
 - **API integratsiya** — sarbon.me API'dan real vaqtda yuklar olish
